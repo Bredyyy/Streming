@@ -13,7 +13,6 @@ public class Main {
         herMovie.setName("Mononoke 2");
         herMovie.setReleaseYear(2025);
         herMovie.setDurationInMinutes(102);
-
         myMovie.ShowTecSpecifications();
         myMovie.evaluating(8);
         myMovie.evaluating(10);
