@@ -4,6 +4,8 @@ import com.bredyspc.streaming.model.Episode;
 import com.bredyspc.streaming.model.Movie;
 import com.bredyspc.streaming.model.Series;
 
+import java.util.ArrayList;
+
 public class Main {
     public static void main(String[] args) {
         Movie myMovie = new Movie();
@@ -11,10 +13,10 @@ public class Main {
         myMovie.setReleaseYear(2024);
         myMovie.setDurationInMinutes(97);
 
-        Movie herMovie = new Movie();
-        herMovie.setName("Mononoke 2");
-        herMovie.setReleaseYear(2025);
-        herMovie.setDurationInMinutes(102);
+        Movie oneMoreMovie = new Movie();
+        oneMoreMovie.setName("Mononoke 2");
+        oneMoreMovie.setReleaseYear(2025);
+        oneMoreMovie.setDurationInMinutes(102);
         myMovie.ShowTecSpecifications();
         myMovie.evaluating(8);
         myMovie.evaluating(10);
@@ -35,7 +37,7 @@ public class Main {
 
         TimeCalculator calculator = new TimeCalculator();
         calculator.addTitle(myMovie);
-        calculator.addTitle(herMovie);
+        calculator.addTitle(oneMoreMovie);
         calculator.addTitle(onePiece);
         System.out.println(calculator.getTotalTime());
 
@@ -43,10 +45,25 @@ public class Main {
         filter.filter(myMovie);
 
         Episode episode = new Episode();
-        episode.setNumber(1);
-        episode.setSeries(onePiece);
+        episode.setNumberOfEp(1);
+        episode.setSeriesName(onePiece);
         episode.setAllViewers(300);
         filter.filter(episode);
 
+        Movie anotherMovie = new Movie();
+        anotherMovie.setName("Narnia");
+        anotherMovie.setDurationInMinutes(160);
+        anotherMovie.setReleaseYear(2005);
+        anotherMovie.evaluating(7);
+
+        ArrayList<Movie> movieArrayList = new ArrayList<>();
+
+        movieArrayList.add(anotherMovie);
+        movieArrayList.add(myMovie);
+        movieArrayList.add(anotherMovie);
+        movieArrayList.add(oneMoreMovie);
+        System.out.println("List size:" + movieArrayList.size());
+        System.out.println("First movie: "+ movieArrayList.getFirst().getName());
+        System.out.println(movieArrayList);
     }
 }

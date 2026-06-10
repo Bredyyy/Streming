@@ -3,9 +3,8 @@ package com.bredyspc.streaming.model;
 import com.bredyspc.streaming.calculations.Classifiable;
 
 public class Episode implements Classifiable {
-    private int number;
-    private String name;
-    private Series series;
+    private int numberOfEp;
+    private Series seriesName;
 
     public int getAllViewers() {
         return allViewers;
@@ -17,28 +16,20 @@ public class Episode implements Classifiable {
 
     private int allViewers;
 
-    public int getNumber() {
-        return number;
+    public int getNumberOfEp() {
+        return numberOfEp;
     }
 
-    public void setNumber(int number) {
-        this.number = number;
+    public void setNumberOfEp(int numberOfEp) {
+        this.numberOfEp = numberOfEp;
     }
 
-    public String getName() {
-        return name;
+    public Series getSeriesName() {
+        return seriesName;
     }
 
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public Series getSeries() {
-        return series;
-    }
-
-    public void setSeries(Series series) {
-        this.series = series;
+    public void setSeriesName(Series seriesName) {
+        this.seriesName = seriesName;
     }
 
     @Override

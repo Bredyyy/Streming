@@ -18,4 +18,3 @@ public class Movie extends Title implements Classifiable {
         return (int)returnEvaluation() / 2;
     }
 }
-
