@@ -1,4 +1,6 @@
+import com.bredyspc.streaming.calculations.Recommendation;
 import com.bredyspc.streaming.calculations.TimeCalculator;
+import com.bredyspc.streaming.model.Episode;
 import com.bredyspc.streaming.model.Movie;
 import com.bredyspc.streaming.model.Series;
 
@@ -36,5 +38,15 @@ public class Main {
         calculator.addTitle(herMovie);
         calculator.addTitle(onePiece);
         System.out.println(calculator.getTotalTime());
+
+        Recommendation filter = new Recommendation();
+        filter.filter(myMovie);
+
+        Episode episode = new Episode();
+        episode.setNumber(1);
+        episode.setSeries(onePiece);
+        episode.setAllViewers(300);
+        filter.filter(episode);
+
     }
 }
